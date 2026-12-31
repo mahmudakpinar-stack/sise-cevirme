@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Şişe Çevirme</title>
+<meta name="description" content="Şişeyi havada çevir, dik indir. Yapay zekâya ya da bir arkadaşına karşı oyna.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M13 2h6v7l4 5v16H9V14l4-5z' fill='%2352c5f5' stroke='%232a1745' stroke-width='2.5'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@700;900&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<canvas id="sahne" aria-label="Oyun alanı"></canvas>
+
+<div id="ust">
+  <button id="cuzdan" class="cip" aria-label="Market"><i class="para"></i><b id="puan">0</b></button>
+  <button id="ses" class="cip" aria-pressed="true">Ses açık</button>
+</div>
+
+<main id="menu" class="panel">
+  <h1>Şişe Çevirme</h1>
+  <p>Havada çevir, dik indir. Üst üste 3 yaparsan şişen alev alır.</p>
+  <button id="b-ai" class="ana">Yapay zekâya karşı</button>
+  <div id="zorluk" role="radiogroup" aria-label="Rakibin seviyesi">
+    <label><input type="radio" name="z" value="kolay"><span>Kolay</span></label>
+    <label><input type="radio" name="z" value="orta" checked><span>Orta</span></label>
+    <label><input type="radio" name="z" value="zor"><span>Zor</span></label>
+  </div>
+  <div class="iki"><button id="b-yerel">Aynı cihazda 2&nbsp;kişi</button><button id="b-ag">Çevrim içi</button></div>
+  <button id="b-market" class="sari">Market</button>
+</main>
+
+<div id="hud" hidden>
+  <div class="kart" id="k0"><canvas width="88" height="112"></canvas><div><span class="ad"></span><b class="skor">0</b></div><em></em></div>
+  <div id="tur"><b></b><span></span></div>
+  <div class="kart" id="k1"><canvas width="88" height="112"></canvas><div><span class="ad"></span><b class="skor">0</b></div><em></em></div>
+</div>
+<div id="alt" hidden>
+  <button id="cik" class="cip">Çık</button>
+  <div id="guc"><span>Yavaş</span><div><i></i><b hidden></b></div><span>Sert</span></div>
+</div>
+<div id="haber" role="status"></div>
+
+<dialog id="d-market">
+  <header><h2>Market</h2><span class="cip"><i class="para"></i><b id="puan2">0</b></span><button class="kapat cip">Kapat</button></header>
+  <h3>Şişeler</h3><div id="siseler" class="raf"></div>
+  <h3>Kostümler</h3><div id="kostumler" class="raf"></div>
+</dialog>
+
+<dialog id="d-ag">
+  <header><h2>Çevrim içi</h2><button class="kapat cip">Kapat</button></header>
+  <section id="ag-giris">
+    <label for="ad">Adın</label><input id="ad" maxlength="12" autocomplete="nickname" placeholder="Oyuncu">
+    <button id="oda-kur" class="ana">Oda kur</button>
+    <label for="kod">Arkadaşının oda kodu</label>
+    <form id="kod-form"><input id="kod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Katıl</button></form>
+    <p id="ag-hata" role="alert"></p>
+  </section>
+  <section id="ag-bekle" hidden>
+    <p id="ag-durum">Bağlanıyor…</p>
+    <div id="oda-kodu"></div>
+    <button id="kopyala" class="sari">Davet linkini kopyala</button>
+  </section>
+</dialog>
+
+<dialog id="d-soru"><h2></h2><p></p><div class="iki"><button class="hayir"></button><button class="evet ana"></button></div></dialog>
+
+<script src="kurallar.js"></script>
+<script src="cizim.js"></script>
+<script src="ag.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>
